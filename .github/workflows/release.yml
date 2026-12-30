@@ -101,7 +101,7 @@ jobs:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
           file_id: ${{ steps.nexus.outputs.vanilla-id }}
           filename: ${{ steps.build.outputs.vanilla }}
-          display_name: Bone Bow For Vanilla
+          display_name: Bone Bow For Vanilla for ${{ steps.build.outputs.game }}
           version: ${{ steps.build.outputs.version }}
           # At most 255 characters.
           description: |
@@ -118,7 +118,7 @@ jobs:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
           file_id: ${{ steps.nexus.outputs.rbm-id }}
           filename: ${{ steps.build.outputs.rbm }}
-          display_name: Bone Bow For RBM
+          display_name: Bone Bow For RBM for ${{ steps.build.outputs.game }}
           version: ${{ steps.build.outputs.version }}
           # At most 255 characters.
           description: |

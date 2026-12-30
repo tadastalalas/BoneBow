@@ -3,7 +3,7 @@
 A mod for Mount & Blade II: Bannerlord. It adds the Bone Longbow, a hand-made endgame bow that is better than every bow of the unmodded game. There are two versions: one for the unmodded game and one for Realistic Battle Mod.
 
 - **Download:** [Nexus Mods](https://www.nexusmods.com/mountandblade2bannerlord/mods/13967)
-- **Game version:** 1.5.7
+- **Game version:** 1.5.8
 - **Required:** nothing. The RBM version is made for [Realistic Battle Mod](https://www.nexusmods.com/mountandblade2bannerlord/mods/791)
 
 ## Features
