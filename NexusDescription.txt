@@ -1,0 +1,79 @@
+[center][size=4]A hand-made [color=#93c47d]endgame bow[/color] carved from bone, with its own model and textures.[/size]
+[size=3]In [color=#93c47d]two versions[/color]: one for the unmodded game and one for Realistic Battle Mod.[/size]
+
+[color=#93c47d][size=3]Supported game versions: 1.5.7.[/size][/color]
+
+[img]https://i.ibb.co/5xzhvsQ7/Vanilla-Stats.png[/img]      [img]https://i.ibb.co/KzsYsK8N/Pure-RBMStats.png[/img]
+[i][color=#6d9eeb](Left: the version for Vanilla. Right: the version for Realistic Battle Mod.)[/color][/i][/center]
+
+[color=#ffff00][size=4]Why this mod exists[/size][/color]
+   A good archer runs out of bows long before he runs out of enemies.
+
+[color=#e06666]   No bow of the unmodded game needs more than 70 in the Bow skill. After that, there is nothing left to look forward to.[/color]
+[color=#ea9999]   With Realistic Battle Mod, the last bow comes at 140.[/color]
+
+[color=#93c47d][size=4]   This mod changes that.[/size][/color]
+
+[color=#ffff00][size=4]Quick answers[/size][/color]
+   This mod is [color=#93c47d]plug and play[/color]: install one of the two versions and play.
+
+[color=#6fa8dc]   Which version do I need? [/color][color=#93c47d]Bone Bow For RBM[/color] if you play with Realistic Battle Mod, [color=#93c47d]Bone Bow For Vanilla[/color] if you don't. [color=#e06666]Never both.[/color]
+[color=#6fa8dc]   Where do I get the bow? [/color][color=#93c47d]In the towns.[/color] Every town can sell it, whatever its culture. It is expensive, so it is rare.
+[color=#6fa8dc]   Do I have to configure something? [/color][color=#93c47d]No.[/color] There are no settings.
+[color=#6fa8dc]   Can I add it to an ongoing save? [/color][color=#93c47d]Yes, anytime.[/color] You don't need a new campaign.
+[color=#6fa8dc]   Will it break my save? [/color][color=#93c47d]No.[/color] You can also remove it anytime, but the game then turns every Bone Longbow into a "Trash Item". Sell yours first.
+[color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It needs nothing else.
+[color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] It only adds one new item and changes nothing of the game. A mod that [color=#e06666]changes how bows work[/color] may make it too strong or too weak.
+
+[color=#ffff00][size=4]What's new in v1.5.7.0 (since v1.0.0)[/size][/color]
+[color=#ffd966]   The bow has its name in 12 more languages.[/color]
+[color=#93c47d]   It comes in better and worse qualities, as every other bow does.[/color]
+[color=#ffd966]   The two versions can no longer be enabled together by mistake.[/color]
+
+[color=#ffff00][size=4]Features[/size][/color]
+[color=#6fa8dc][size=3]The Bone Longbow[/size][/color]
+[color=#ffd966]   A new longbow with its own hand-made model and textures, in your hand and on your back.[/color]
+[color=#93c47d]   A standalone item: it replaces no other bow.[/color]
+[color=#ffd966]   You can find it in better and worse qualities, for example a masterwork or a cracked one, like every other bow.[/color]
+
+[color=#6fa8dc][size=3]Bone Bow For Vanilla[/size][/color]
+[color=#ffd966]   Needs 90 in the Bow skill.[/color]
+[color=#93c47d]   Damage 108, accuracy 105, missile speed 92, swing speed 95.[/color]
+[color=#ffd966]   Better than every bow of the unmodded game in all four. The Noble Long Bow has 95, 98, 85 and 91.[/color]
+
+[color=#6fa8dc][size=3]Bone Bow For RBM[/size][/color]
+[color=#ffd966]   Needs 160 in the Bow skill.[/color]
+[color=#93c47d]   Damage 110, accuracy 80, missile speed 220, swing speed 85, draw weight 220 pounds.[/color]
+[color=#ffd966]   The best bow of Realistic Battle Mod, the 200 Pound War Longbow, has 100, 70, 200 and 70.[/color]
+
+[center][color=#6fa8dc][size=4]Additional languages included (using AI translation)[/size][/color]
+Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
+
+[color=#ffff00][size=4]Compatibility[/size][/color]
+   Can be added/removed [color=#93c47d]anytime[/color]. Sell your Bone Longbows before you remove it.
+   [color=#93c47d]No Harmony patches[/color] and no code at all, only one new item.
+   [color=#e06666]Never use both versions together.[/color] When you enable one in the launcher, it switches the other one off.
+
+[color=#ffff00][size=4]Requirements[/size][/color]
+   [color=#93c47d]Bone Bow For Vanilla:[/color] none.
+   [color=#93c47d]Bone Bow For RBM:[/color] made for [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url].
+
+[color=#ffff00][size=4]Installation[/size][/color]
+   Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
+   Advisable to use [color=#ffd966]7zip[/color] to extract archive.
+   Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
+   Enable the mod in the launcher. For the RBM version, [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url] must be above it.
+
+[color=#ffff00][size=4]Found a problem?[/size][/color]
+   Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
+
+[color=#a4c2f4]General Credits:[/color]
+   Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
+   Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
+   Thanks to the contributors of #bl-3d-art and #bl-scenes on Discord, whose notes helped with the bow pipeline.
+
+[color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/BoneBow]https://github.com/tadastalalas/BoneBow[/url]
+[color=#a4c2f4]Issues, Suggestions & Other Miscellaneous: [/color][url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]
+[color=#a4c2f4]Comprehensive Bannerlord Modding Guide: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11354]Vanilla Plus Proper Modding Notes[/url]
+[color=#a4c2f4]Other Mods: [/color][url=https://www.nexusmods.com/profile/TadasTheLithuanian/mods]TadasTheLithuanian Nexus Profile[/url]
+[color=#a4c2f4]Support Me On: [/color][url=https://ko-fi.com/tadasthelithuanian]https://ko-fi.com/tadasthelithuanian[/url][color=#a4c2f4] or [/color][url=https://paypal.me/tadastalalas]https://paypal.me/tadastalalas[/url]

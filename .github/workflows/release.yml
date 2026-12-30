@@ -1,0 +1,159 @@
+# Puts the mod together after every push. A version higher than the one on Nexus is published there, both files.
+# The shared workflow of BannerlordModRelease is for mods with a DLL and one file, so this mod only uses its scripts:
+# https://github.com/tadastalalas/BannerlordModRelease
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+
+# Never two at once, or both would upload the same version.
+concurrency:
+  group: nexus-release
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+      uploaded: ${{ steps.upload-rbm.outcome == 'success' }}
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: mod
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: mod
+
+      - uses: actions/checkout@v7
+        with:
+          repository: tadastalalas/BannerlordModRelease
+          path: tools
+
+      - name: Build and zip
+        id: build
+        run: |
+          .\Build.ps1
+          $mod = Get-Content mod.json -Raw | ConvertFrom-Json
+          foreach ($variant in 'Vanilla', 'RBM') {
+            $zip = Join-Path $env:RUNNER_TEMP "BoneBowFor$variant-$($mod.version).zip"
+            Compress-Archive -Path "dist\Bone Bow for $variant" -DestinationPath $zip
+            "$($variant.ToLower())=$zip" >> $env:GITHUB_OUTPUT
+          }
+          "version=$($mod.version)", "game=$($mod.version -replace '\.\d+$', '')", "url=$($mod.url)" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.build.outputs.vanilla }}
+          archive: false
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.build.outputs.rbm }}
+          archive: false
+          if-no-files-found: error
+
+      # The page has two active files. Their names say which is which.
+      - name: Is it new on Nexus?
+        id: nexus
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          VERSION: ${{ steps.build.outputs.version }}
+          PAGE_URL: ${{ steps.build.outputs.url }}
+        run: |
+          $ids = @{ Vanilla = ''; RBM = '' }
+          if ($env:NEXUSMODS_API_KEY) {
+            if ($env:PAGE_URL -notmatch 'nexusmods\.com/([^/]+)/mods/(\d+)') { throw "Not a mod page on Nexus: $env:PAGE_URL" }
+            $api = 'https://api.nexusmods.com/v3'
+            $headers = @{ 'User-Agent' = 'mod-release-script'; apikey = $env:NEXUSMODS_API_KEY }
+            $page = (Invoke-RestMethod "$api/games/$($Matches[1])/mods/$($Matches[2])" -Headers $headers).data
+            $files = @((Invoke-RestMethod "$api/mods/$($page.id)/files" -Headers $headers).data.mod_files | Where-Object is_active)
+            foreach ($variant in 'Vanilla', 'RBM') {
+              $found = @($files | Where-Object name -like "*$variant*")
+              if ($found.Count -ne 1) { throw "Expected one active file for $variant, found $($found.Count): $(($files | ForEach-Object { "$($_.id) ($($_.name))" }) -join ', ')" }
+              $ids[$variant] = $found[0].id
+              Write-Host "$variant is file $($found[0].id) ($($found[0].name))"
+            }
+          }
+          "vanilla-id=$($ids.Vanilla)", "rbm-id=$($ids.RBM)" >> $env:GITHUB_OUTPUT
+          ..\tools\Update-NexusPage.ps1 -Step Check -Folder . -Version $env:VERSION -PageUrl $env:PAGE_URL -FileId $ids.Vanilla
+
+      - name: Changelog on Nexus
+        if: steps.nexus.outputs.upload == 'true'
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          VERSION: ${{ steps.build.outputs.version }}
+          PAGE_URL: ${{ steps.build.outputs.url }}
+        run: ..\tools\Update-NexusPage.ps1 -Step Changelog -Folder . -Version $env:VERSION -PageUrl $env:PAGE_URL -Uploaded
+
+      # v1.0.0-beta.11, fixed to its commit: it gets the key, so no newer code runs here unseen.
+      # Only the second file sets the version of the page: when it fails, the next run does both again.
+      - name: Upload the Vanilla version
+        if: steps.nexus.outputs.upload == 'true'
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ steps.nexus.outputs.vanilla-id }}
+          filename: ${{ steps.build.outputs.vanilla }}
+          display_name: Bone Bow For Vanilla
+          version: ${{ steps.build.outputs.version }}
+          # At most 255 characters.
+          description: |
+            Supported game versions: ${{ steps.build.outputs.game }}.
+            [url=https://discord.gg/NwS7yQgxvu][img]https://i.ibb.co/bjs1yXMr/D.png[/img][/url]
+          archive_existing_version: true
+          update_mod_version: false
+
+      - name: Upload the RBM version
+        id: upload-rbm
+        if: steps.nexus.outputs.upload == 'true'
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ steps.nexus.outputs.rbm-id }}
+          filename: ${{ steps.build.outputs.rbm }}
+          display_name: Bone Bow For RBM
+          version: ${{ steps.build.outputs.version }}
+          # At most 255 characters.
+          description: |
+            Only for load orders with Realistic Battle Mod. Supported game versions: ${{ steps.build.outputs.game }}.
+            [url=https://discord.gg/NwS7yQgxvu][img]https://i.ibb.co/bjs1yXMr/D.png[/img][/url]
+          archive_existing_version: true
+          update_mod_version: true
+
+      - name: Changelog and description on Nexus
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          VERSION: ${{ steps.build.outputs.version }}
+          PAGE_URL: ${{ steps.build.outputs.url }}
+          UPLOADED: ${{ steps.nexus.outputs.upload }}
+        run: ..\tools\Update-NexusPage.ps1 -Step Page -Folder . -Version $env:VERSION -PageUrl $env:PAGE_URL -Uploaded:($env:UPLOADED -eq 'true')
+
+      # Also when only the changelog or the description failed: the files are out by then.
+      - name: Message on Discord
+        if: ${{ !cancelled() && steps.upload-rbm.outcome == 'success' }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          VERSION: ${{ steps.build.outputs.version }}
+          PAGE_URL: ${{ steps.build.outputs.url }}
+        run: ..\tools\Send-DiscordRelease.ps1 -Version $env:VERSION -PageUrl $env:PAGE_URL -Folder .
+
+  tag:
+    needs: build
+    if: ${{ !cancelled() && needs.build.outputs.uploaded == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Tag the released commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.build.outputs.version }}
+        run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"

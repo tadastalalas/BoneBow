@@ -1,0 +1,10 @@
+BONEB v1.5.7.0 :
+
+- This version is for game version 1.5.7. From now on, the first three numbers of the version are the game version.
+- Added the name of the bow in 12 more languages.
+- Added better and worse qualities of the bow, for example masterwork or cracked ones, as every other bow has them.
+- Changed: the versions for Vanilla and for Realistic Battle Mod can no longer be enabled together by mistake.
+
+BONEB v1.0.0 :
+
+- Initial release.
