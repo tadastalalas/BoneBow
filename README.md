@@ -19,3 +19,7 @@ powershell -ExecutionPolicy Bypass -File Build.ps1
 ```
 
 With `-Install` it also copies them into the game folder named in the environment variable `BANNERLORD_GAME_DIR`.
+
+## License
+
+MIT, see [LICENSE.txt](_Module/LICENSE.txt).
