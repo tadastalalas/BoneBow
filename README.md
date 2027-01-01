@@ -8,7 +8,7 @@ A mod for Mount & Blade II: Bannerlord. It adds the Bone Longbow, a hand-made en
 
 ## Features
 
-All features, with their source files, are listed in [FEATURES.md](FEATURES.md).
+All features are described on the [Nexus page](https://www.nexusmods.com/mountandblade2bannerlord/mods/13967).
 
 ## Building
 
